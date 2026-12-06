@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS exam_db;
+CREATE USER IF NOT EXISTS 'exam_user'@'localhost' IDENTIFIED BY 'Exam@2026pass';
+GRANT ALL PRIVILEGES ON exam_db.* TO 'exam_user'@'localhost';
+FLUSH PRIVILEGES;
+
+USE exam_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50),
+  email VARCHAR(80) UNIQUE,
+  password VARCHAR(255),
+  role VARCHAR(10)            
+);
+
+CREATE TABLE IF NOT EXISTS questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  question VARCHAR(255),
+  a VARCHAR(100),
+  b VARCHAR(100),
+  c VARCHAR(100),
+  d VARCHAR(100),
+  correct CHAR(1)            
+);
+
+CREATE TABLE IF NOT EXISTS results (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT,
+  score INT,
+  total INT,
+  taken_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
