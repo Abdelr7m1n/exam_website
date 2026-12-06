@@ -44,7 +44,7 @@ if (isset($_POST['submit_exam']) && $total > 0) {
       <div class="card">
         <h2>Your result</h2>
         <p class="big"><?php echo $score . " / " . $total; ?></p>
-        <p>Your score has been saved. <a href="student.php">Back</a></p>
+        <p>Your score has been saved.</p>
       </div>
 
     <?php } elseif ($total == 0) { ?>
